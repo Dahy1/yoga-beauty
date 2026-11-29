@@ -953,7 +953,7 @@ h1.title{font-size:var(--t-h1);font-weight:500;line-height:1.45;color:var(--ink)
 .fit{border-radius:var(--r-md);margin:0 0 var(--s3)}
 .conds button{border-radius:var(--r)}
 
-.offers{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.offers{margin-top:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 .offer{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:#fff;cursor:pointer;transition:border-color .4s var(--eo),box-shadow .4s var(--eo)}
 .offer:hover{border-color:var(--line-2)}
 .offer.on{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
@@ -2178,6 +2178,10 @@ body.ft .wa-f{opacity:0;pointer-events:none;transform:translateY(10px)}
 .offers .offer .radio::after{background:var(--brand)}
 .offers .o-s{margin-top:2px;font-size:12px;line-height:1.55}
 .offers .offer .op{justify-content:center;width:100%;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.offers .o-s .sv{display:block}
+.offers .o-s{margin-bottom:12px}
+.offers .offer .op{margin-top:auto}
+@media (max-width:480px){.offers .o-s .u{font-size:10.5px;letter-spacing:-.1px}}
 .offers .offer .op strong{font-size:20px}
 .offers .offer .flag{top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:0 12px;line-height:22px;border-radius:999px;box-shadow:0 4px 12px -4px rgba(201,48,95,.5)}
 /* Buy now pay later line: highlighted strip */
@@ -2540,7 +2544,7 @@ html.pl-on .reveal-img.in>img{transform:scale(1.1)}
   <!-- ================= MORE FROM THE BRAND ================= -->
   <section class="sec" id="more">
     <div class="wrap">
-      <div class="sh"><div><p class="eyebrow">من يوجا بيوتي</p><h2 class="h2 split">عميلاتنا أضفن كمان</h2></div><a href="#" class="link">كل المنتجات</a></div>
+      <div class="sh"><div><p class="eyebrow">من يوجا بيوتي</p><h2 class="h2 split">اختيارات عميلاتنا المفضلة</h2></div><a href="#" class="link">كل المنتجات</a></div>
       <div class="also-row" id="alsoRow"></div>
     </div>
   </section>
@@ -2588,7 +2592,7 @@ html.pl-on .reveal-img.in>img{transform:scale(1.1)}
 <div class="sbar" id="sbar">
   <div class="wrap sb-in">
     <div class="sb-prod"><img src="assets/hero.jpg" alt=""><div class="sb-t"><b>ماسك الطوارئ<span class="sb-sz"> – 500 مل</span></b><small><span class="sb-st">★ 4.9 · </span><span id="sbOffer"></span></small></div></div>
-    <div class="sab-seg" role="radiogroup" aria-label="العرض"><button type="button" data-of="mask">عبوة</button><button type="button" data-of="mask2">عبوتان</button></div>
+    <div class="sab-seg" role="radiogroup" aria-label="العرض"><button type="button" data-of="mask">عبوة</button><button type="button" data-of="mask2">عبوتان</button><button type="button" data-of="mask3">3 عبوات</button></div>
     <div class="qty sb-qty" role="group" aria-label="الكمية"><button type="button" id="sbQP" aria-label="زيادة الكمية"><svg class="i"><use href="#plus"/></svg></button><output id="sabQ" class="num">1</output><button type="button" id="sbQM" aria-label="إنقاص الكمية"><svg class="i"><use href="#minus"/></svg></button></div>
     <button class="btn btn-ink sb-atc" id="sbAtc"><svg class="i"><use href="#bag"/></svg>أضيفي للسلة<span class="sep"></span><span class="num" id="sbP"></span></button>
   </div>
@@ -2675,8 +2679,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-toas
 
 
 const P = {
-  mask:    {n: 'ماسك الطوارئ 500 مل', p: 219, w: 329, img: 'assets/hero.jpg'},
-  mask2:   {n: 'عبوتان ماسك الطوارئ (1000 مل)', p: 349, w: 438, img: CDN + 'de08327b-4cc0-4347-94d8-bf6a273f89ae-500x375.37537537538-7aafTW9jyh0xbNRfeuFoUymXwtklgJtuihEnN77z.jpg'},
+  mask:    {n: 'ماسك الطوارئ 500 مل', p: 216, w: 329, img: 'assets/hero.jpg'},
+  mask2:   {n: 'عبوتان ماسك الطوارئ (1000 مل)', p: 399, w: 658, img: CDN + 'de08327b-4cc0-4347-94d8-bf6a273f89ae-500x375.37537537538-7aafTW9jyh0xbNRfeuFoUymXwtklgJtuihEnN77z.jpg'},
+  mask3:   {n: '3 عبوات ماسك الطوارئ (1500 مل)', p: 499, w: 987, img: 'assets/offer-3.webp'},
   routine: {n: 'الروتين المتكامل: الماسك + زيت الثوم الأسود', s: 'الروتين المتكامل', d: 'الماسك + الزيت بسعر الباقة', p: 349, w: 417, img: CDN + 'a3a31e00-b6e2-4aa0-8021-2eaa0a30ce75-500x500-vCAM8AI4bxweIggocZsAehTXJzeCC1wAXb9HFjhz.jpg'},
   oil:     {n: 'زيت الثوم الأسود الكوري 320 مل', p: 198, w: 329, img: CDN + 'SFspd2XRXa4r9M7Gzc5BUsvTWyfR7jwLslnax3zC.jpg', r: 138, d: 'لفروة الرأس والجذور'},
   oil2:    {n: 'عبوتان زيت الثوم الأسود الكوري', p: 311, w: 396, img: CDN + '4dbf0a09-d681-4399-bf2b-7d5f3067e01e-500x355.34774985389-z6ILAkoNO3vJonk1ZyyopIEnq28TXyaSIyWsEdyL.jpg', r: 51, d: 'مخزون شهرين'},
@@ -2686,7 +2691,8 @@ const P = {
 const sv = k => P[k].w - P[k].p;
 const OFFERS = [
   {id: 'mask', t: 'عبوة واحدة', img: 'assets/offer-1.webp', alt: 'عبوة واحدة من ماسك الطوارئ', s: `500 مل <span class="u">${fmt(P.mask.p / 5)} ${SAR} لكل 100 مل</span>`},
-  {id: 'mask2', t: 'عبوتان', img: 'assets/offer-2.webp', alt: 'عبوتان من ماسك الطوارئ', s: `1000 مل · <span class="sv">وفّري ${fmt(sv('mask2'))} ${SAR}</span>`, flag: 'الأكثر طلبًا'}
+  {id: 'mask2', t: 'عبوتان', img: 'assets/offer-2.webp', alt: 'عبوتان من ماسك الطوارئ', s: `1000 مل <span class="sv">وفّري ${fmt(sv('mask2'))} ${SAR}</span>`, flag: 'الأكثر طلبًا'},
+  {id: 'mask3', t: '3 عبوات', img: 'assets/offer-3.webp', alt: '3 عبوات من ماسك الطوارئ', s: `1500 مل <span class="sv">وفّري ${fmt(sv('mask3'))} ${SAR}</span>`, flag: 'أفضل قيمة'}
 ];
 const BA = [
   {k: 'مموّج ومنفوش', b: 'assets/ba-wavy-b.jpg?v=11', a: 'assets/ba-wavy-a.jpg?v=11'},
@@ -2788,7 +2794,7 @@ const render = () => { const p = P[offer], o = OFFERS.find(x => x.id === offer),
   $$('.sab-seg button').forEach(b => b.classList.toggle('on', b.dataset.of === offer));
   if ($('#sabQ')) $('#sabQ').textContent = qty;
   $('#atcP').innerHTML = money(t); $('#sbP').innerHTML = money(t);
-  $('#sbOffer').textContent = o.t + (offer === 'mask' ? ' · 500 مل' : ' · 1000 مل') + (qty > 1 ? ` × ${qty}` : '') + (extras.size ? ` + ${extras.size === 1 ? 'إضافة' : extras.size + ' إضافات'}` : ''); { const xf = $('#xsFoot'); if (xf) { xf.hidden = !extras.size; $('#xsT').innerHTML = money(t); } }
+  $('#sbOffer').textContent = o.t + ({mask: ' · 500 مل', mask2: ' · 1000 مل', mask3: ' · 1500 مل'}[offer] || '') + (qty > 1 ? ` × ${qty}` : '') + (extras.size ? ` + ${extras.size === 1 ? 'إضافة' : extras.size + ' إضافات'}` : ''); { const xf = $('#xsFoot'); if (xf) { xf.hidden = !extras.size; $('#xsT').innerHTML = money(t); } }
   $('#bnT').innerHTML = money(t / 4); $('#yP').innerHTML = `${money(Math.round(t * 83) / 100)} <small>بعد الخصم</small>`;
   $('#qO').textContent = qty; $('#qM').disabled = qty <= 1;
   if (render.done) ['#atcP', '#sbP', '#bnT'].forEach(s => { const e = $(s); e.classList.remove('tick'); void e.offsetWidth; e.classList.add('tick'); }); render.done = 1; };
